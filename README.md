@@ -14,16 +14,16 @@ Downloads the source from GitHub, compiles locally using Windows' built-in C# co
 **PowerShell:**
 
 ```powershell
-irm https://raw.githubusercontent.com/nnsteaa/Aegis-Overlay/main/web-install.ps1 | iex
+irm https://raw.githubusercontent.com/nnsteaa/aegis-overlay/main/web-install.ps1 | iex
 ```
 
 **Command Prompt (CMD):**
 
 ```cmd
-powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/nnsteaa/Aegis-Overlay/main/web-install.ps1 | iex"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/nnsteaa/aegis-overlay/main/web-install.ps1 | iex"
 ```
 
-> Inspect the installer script anytime: [web-install.ps1](https://raw.githubusercontent.com/nnsteaa/Aegis-Overlay/main/web-install.ps1)
+> Inspect the installer script anytime: [web-install.ps1](https://raw.githubusercontent.com/nnsteaa/aegis-overlay/main/web-install.ps1)
 
 ---
 

@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$zipUrl = 'https://github.com/nnsteaa/Aegis-Overlay/archive/refs/heads/main.zip'
+$zipUrl = 'https://github.com/nnsteaa/aegis-overlay/archive/refs/heads/main.zip'
 $tempRoot = Join-Path $env:TEMP ('AegisOverlay-install-' + [Guid]::NewGuid().ToString('N'))
 $zipPath = Join-Path $tempRoot 'AegisOverlay.zip'
 $extractDir = Join-Path $tempRoot 'src'
