@@ -32,13 +32,6 @@ if (Test-Path $cerSource) {
     }
 }
 
-# Migrate settings.ini from previous AegisHUD install if destination settings.ini doesn't exist yet
-$destSettings = Join-Path $installDir 'settings.ini'
-$oldAegisSettings = Join-Path $env:LOCALAPPDATA 'Programs\AegisHUD\settings.ini'
-if (-not (Test-Path $destSettings) -and (Test-Path $oldAegisSettings)) {
-    Copy-Item -Path $oldAegisSettings -Destination $destSettings -Force -ErrorAction SilentlyContinue
-}
-
 $uninstallScript = @'
 $ErrorActionPreference = 'SilentlyContinue'
 
@@ -97,27 +90,6 @@ Set-ItemProperty -Path $uninstallRegPath -Name 'UninstallString' -Value "powersh
 Set-ItemProperty -Path $uninstallRegPath -Name 'EstimatedSize' -Value 150 -Type DWord
 Set-ItemProperty -Path $uninstallRegPath -Name 'NoModify' -Value 1 -Type DWord
 Set-ItemProperty -Path $uninstallRegPath -Name 'NoRepair' -Value 1 -Type DWord
-
-# Safely clean up superseded AegisHUD install (ignore lock errors if old AegisHUD is still running)
-$oldHudDir = Join-Path $env:LOCALAPPDATA 'Programs\AegisHUD'
-$oldHudShortcut = Join-Path $startMenuDir 'AegisHUD.lnk'
-$oldHudReg = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AegisHUD'
-
-if (Test-Path $oldHudShortcut) {
-    Remove-Item -Path $oldHudShortcut -Force -ErrorAction SilentlyContinue
-}
-if (Test-Path $oldHudReg) {
-    Remove-Item -Path $oldHudReg -Recurse -Force -ErrorAction SilentlyContinue
-}
-try {
-    $prevPref = $ErrorActionPreference
-    $ErrorActionPreference = 'Continue'
-    & schtasks.exe /delete /tn 'AegisHUD' /f 2>$null | Out-Null
-    $ErrorActionPreference = $prevPref
-} catch {}
-if (Test-Path $oldHudDir) {
-    Remove-Item -Path $oldHudDir -Recurse -Force -ErrorAction SilentlyContinue
-}
 
 Write-Output "Installed to: $installDir"
 Write-Output "Start Menu shortcut: $shortcutPath"

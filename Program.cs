@@ -2503,7 +2503,7 @@ namespace AegisOverlay
                             RectangleF dragRect = new RectangleF(0.5f, 0.5f, width - 1f, height - 1f);
                             using (GraphicsPath path = CreateRoundedRectPath(dragRect, radius))
                             using (SolidBrush dragBg = new SolidBrush(Color.FromArgb(140, 20, 20, 22)))
-                            using (Pen dragPen = new Pen(Color.FromArgb(235, 118, 185, 0), 1f))
+                            using (Pen dragPen = new Pen(Color.FromArgb(235, 56, 189, 248), 1f))
                             {
                                 g.FillPath(dragBg, path);
                                 g.DrawPath(dragPen, path);
@@ -2888,7 +2888,7 @@ namespace AegisOverlay
                     g.Clear(Color.Transparent);
 
                     using (SolidBrush bg = new SolidBrush(Color.FromArgb(245, 20, 22, 26)))
-                    using (Pen ring = new Pen(Color.FromArgb(255, 118, 185, 0), 1.5f))
+                    using (Pen ring = new Pen(Color.FromArgb(255, 56, 189, 248), 1.5f))
                     using (Pen hand = new Pen(Color.White, 1.4f))
                     {
                         g.FillEllipse(bg, 1f, 1f, 14f, 14f);
@@ -3048,7 +3048,7 @@ namespace AegisOverlay
             menu.Items.Add(styleMenu);
 
             ToolStripMenuItem fontMenu = new ToolStripMenuItem("Font");
-            _fontBahnschriftItem = CreateFontItem("Bahnschrift (NVIDIA DIN Match)", "Bahnschrift");
+            _fontBahnschriftItem = CreateFontItem("Bahnschrift (Default)", "Bahnschrift");
             _fontBahnschriftSemiCondItem = CreateFontItem("Bahnschrift SemiCondensed", "Bahnschrift SemiCondensed");
             _fontSegoeVarItem = CreateFontItem("Segoe UI Variable Display", "Segoe UI Variable Display");
             _fontSegoeUiItem = CreateFontItem("Segoe UI", "Segoe UI");

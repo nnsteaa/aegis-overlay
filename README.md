@@ -1,6 +1,6 @@
 # Aegis Overlay
 
-A lightweight, zero-dependency, single-file C# Windows utility combining an **NVIDIA-style horizontal performance & clock overlay** (`FPS | GPU °C | CPU °C | TIME`) with a **safe global keyboard & mouse input locker**.
+A lightweight, zero-dependency, single-file C# Windows utility combining a **minimalist horizontal performance & clock overlay** (`FPS | GPU °C | CPU °C | TIME`) with a **safe global keyboard & mouse input locker**.
 
 **Author:** Nestor  
 **License:** [MIT](LICENSE)
@@ -30,12 +30,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubus
 ## Features
 
 - **Performance & Clock Overlay**
-  - **NVIDIA-style typography & layout:** Uses Windows' built-in **Bahnschrift** (DIN 1451) font with crisp `1 px` vertical separators and transparent drop-shadowed text—plus a live tray **Font** picker (`Bahnschrift`, `Bahnschrift SemiCondensed`, `Segoe UI Variable Display`, `Segoe UI`, `Consolas`).
-  - **Live GPU Temp:** Direct NVIDIA NVML (`nvml.dll`) telemetry.
-  - **Live CPU Temp:** Acer ACPI WMI (`AcerGamingFunction`) with automatic fallback to Windows thermal zones and LibreHardwareMonitor/OpenHardwareMonitor WMI.
+  - **Clean geometric typography:** Uses Windows' built-in **Bahnschrift** font with crisp `1 px` vertical separators and transparent drop-shadowed text—plus a live tray **Font** picker (`Bahnschrift`, `Bahnschrift SemiCondensed`, `Segoe UI Variable Display`, `Segoe UI`, `Consolas`).
+  - **Live GPU Temp:** Reads discrete GPU temperature via `nvml.dll` when supported by the system's GPU driver.
+  - **Live CPU Temp:** Reads system thermal sensors via Windows WMI / ACPI thermal zones and compatible local WMI sensor providers.
   - **Anti-Cheat-Safe Live FPS:** Uses OS-level Windows ETW (`Microsoft-Windows-DXGI` & `Microsoft-Windows-D3D9` Present events) with **zero DLL injection**. *(Displays `N/A` on desktop/Explorer.)*
   - **Built-in Clock:** 12-hour or 24-hour clock with optional seconds and toggleable `TIME` label.
-  - **Laptop Battery Friendly:** Hiding the overlay (`Alt + R`) stops the UI timer, pauses polling, and releases `nvml.dll` so NVIDIA Optimus can put your discrete GPU to sleep.
+  - **Laptop Battery Friendly:** Hiding the overlay (`Alt + R`) stops the UI timer, pauses polling, and releases the GPU telemetry handle so your discrete GPU can enter power-saving sleep.
 
 - **Input Locker**
   - Lock keyboard + mouse, keyboard only, or mouse only with customizable global hotkeys.
@@ -62,8 +62,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubus
 - **OS:** 64-bit Windows 10 or Windows 11 (uses built-in .NET Framework 4.x—no external runtimes or NuGet packages required).
 - **Privileges:** Runs as Administrator for ETW FPS tracing and low-level hardware/WMI sensors.
 - **Hardware notes:**
-  - `GPU °C` requires an NVIDIA GPU with standard drivers (`nvml.dll`); AMD/Intel-only PCs show `N/A` for GPU temp.
-  - `CPU °C` reads via Acer WMI, Windows thermal zones, or LibreHardwareMonitor/OpenHardwareMonitor WMI (boards that don't expose thermal WMI show `N/A` unless LibreHardwareMonitor is running).
+  - `GPU °C` is shown when supported by the system's discrete GPU driver (`nvml.dll`); unsupported GPUs display `N/A`.
+  - `CPU °C` reads via Windows thermal zones or compatible local WMI sensor providers (systems without exposed thermal WMI display `N/A`).
   - Desktop overlays render over desktop, windowed apps, and borderless fullscreen / DX12 games.
 
 ---
