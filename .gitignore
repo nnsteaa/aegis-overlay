@@ -1,0 +1,15 @@
+# Compiled binaries & debug symbols
+*.exe
+*.dll
+*.pdb
+
+# Code-signing certificates & keys
+*.cer
+*.crt
+*.pfx
+*.p12
+*.snk
+
+# Local user configuration & logs
+settings.ini
+*.log
