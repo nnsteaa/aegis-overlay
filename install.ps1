@@ -27,9 +27,9 @@ if (Test-Path $readmeSource) {
 }
 if (Test-Path $cerSource) {
     Copy-Item -Path $cerSource -Destination (Join-Path $installDir 'NestorCodeSigning.cer') -Force
-}
-if (Test-Path $trustSource) {
-    Copy-Item -Path $trustSource -Destination (Join-Path $installDir 'trust-cert.ps1') -Force
+    if (Test-Path $trustSource) {
+        Copy-Item -Path $trustSource -Destination (Join-Path $installDir 'trust-cert.ps1') -Force
+    }
 }
 
 # Migrate settings.ini from previous AegisHUD install if destination settings.ini doesn't exist yet

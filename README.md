@@ -7,6 +7,26 @@ A lightweight, zero-dependency, single-file C# Windows utility combining an **NV
 
 ---
 
+## Quick Install (Windows 10 / 11)
+
+Downloads the source from GitHub, compiles locally using Windows' built-in C# compiler (no external tools or prebuilt binaries required), and installs to `%LOCALAPPDATA%\Programs\AegisOverlay` + Start Menu.
+
+**PowerShell:**
+
+```powershell
+irm https://raw.githubusercontent.com/nnsteaa/Aegis-Overlay/main/web-install.ps1 | iex
+```
+
+**Command Prompt (CMD):**
+
+```cmd
+powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/nnsteaa/Aegis-Overlay/main/web-install.ps1 | iex"
+```
+
+> Inspect the installer script anytime: [web-install.ps1](https://raw.githubusercontent.com/nnsteaa/Aegis-Overlay/main/web-install.ps1)
+
+---
+
 ## Features
 
 - **Performance & Clock Overlay**
